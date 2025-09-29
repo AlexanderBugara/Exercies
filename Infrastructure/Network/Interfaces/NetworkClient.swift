@@ -16,5 +16,5 @@ enum NetworkError: Error {
 }
 
 protocol NetworkClient {
-    func load<T: Decodable>(_ api: API) -> Result<T, NetworkError>
+    func load<T: Decodable>(_ api: API) async -> Result<T, NetworkError>
 }

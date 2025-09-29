@@ -7,5 +7,9 @@
 
 import Foundation
 
-
+struct RemoteExercies: Decodable, Equatable {
+    let id: String
+    let title: String
+    let description: String
+}
 

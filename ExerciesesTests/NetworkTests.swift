@@ -9,13 +9,19 @@ import XCTest
 @testable import Exercieses
 
 final class NetworkTests: XCTestCase {
-    func test_load_records_ReturnRemoteRecordsErray() throws {
+    func test_load_records_ReturnRemoteRecordsErray() async throws {
         let client = HTTPClientMock(bundle: Bundle.init(for: BundleHelper.self))
-        let result: Result<[RemoteExRecord], NetworkError> = client.load(.records)
+        let result: Result<[RemoteExRecord], NetworkError> = await client.load(.records)
         let records = try result.get()
         XCTAssertEqual(records, RemoteExRecord.makeMock())
     }
     
+    func test_load_exercies_by_id_ReturnExercies() async throws {
+        let client = HTTPClientMock(bundle: Bundle.init(for: BundleHelper.self))
+        let result: Result<[RemoteExercies], NetworkError> = await client.load(.exersizeBy(""))
+        let exersieses = try result.get()
+        XCTAssertEqual(exersieses, RemoteExercies.makeMock())
+    }
 }
 
 private extension RemoteExRecord {
@@ -42,6 +48,20 @@ private extension RemoteExRecord {
                 videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",
                 uploadMethod: "WIFI",
                 status: "REJECTED")
+        ]
+    }
+}
+private extension RemoteExercies {
+    static func makeMock() -> [RemoteExercies] {
+        [
+            RemoteExercies(
+                id: "ex1",
+                title: "Shooting Drill",
+                description: "Practice your shooting accuracy from different angles and distances using cones and targets."),
+            RemoteExercies(
+                id: "ex2",
+                title: "Cone Sprint Test",
+                description: "Sprint between cones in various formations to improve speed and agility. Watch your form!"),
         ]
     }
 }

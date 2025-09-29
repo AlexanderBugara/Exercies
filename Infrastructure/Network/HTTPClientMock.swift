@@ -13,7 +13,7 @@ final class HTTPClientMock: NetworkClient {
         self.bundle = bundle
     }
     
-    func load<T: Decodable>(_ api: API) -> Result<T, NetworkError> {
+    func load<T: Decodable>(_ api: API) async -> Result<T, NetworkError> {
         guard let path = api.path(), let url = bundle.url(forResource: path, withExtension: "json") else {
             return .failure(.HTTPError)
         }
@@ -33,7 +33,8 @@ private extension API {
     func path() -> String? {
         switch self {
         case .records: return "exerciese_records"
-        case .exersizeBy: return nil
+        case .exersizeBy: return "exercieses"
         }
     }
 }
+
