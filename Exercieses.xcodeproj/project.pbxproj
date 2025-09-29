@@ -126,7 +126,14 @@
 		C8A4BC592E8ABA350016FBBC = {
 			isa = PBXGroup;
 			children = (
-				C8A4BC9D2E8ABAE30016FBBC /* Infrastructure */,
+				C8A4BCD12E8B33EF0016FBBC /* Shared Presentation */,
+				C8A4BCC32E8B1D070016FBBC /* Exercies API */,
+				C8A4BCC22E8B1CB50016FBBC /* Exercies Feature */,
+				C8A4BCBA2E8B0C5A0016FBBC /* Exerciese Records Feature */,
+				C8A4BCB72E8B0B0E0016FBBC /* Exerciese Records  API */,
+				C8A4BCCA2E8B2C0A0016FBBC /* Exerciese Records Presentation */,
+				C8A4BCB62E8B0AC60016FBBC /* Shared API infra */,
+				C8A4BCB52E8B0A750016FBBC /* Shared API */,
 				C8A4BC942E8ABAB70016FBBC /* JSON */,
 				C8A4BC642E8ABA350016FBBC /* Exercieses */,
 				C8A4BC7A2E8ABA360016FBBC /* ExerciesesTests */,
@@ -194,21 +201,6 @@
 				C8A4BC962E8ABAD00016FBBC /* exercieses.json */,
 			);
 			path = JSON;
-			sourceTree = "<group>";
-		};
-		C8A4BC9D2E8ABAE30016FBBC /* Infrastructure */ = {
-			isa = PBXGroup;
-			children = (
-				C8A4BCD12E8B33EF0016FBBC /* Shared Presentation */,
-				C8A4BCC32E8B1D070016FBBC /* Exercies API */,
-				C8A4BCC22E8B1CB50016FBBC /* Exercies Feature */,
-				C8A4BCBA2E8B0C5A0016FBBC /* Exerciese Records Feature */,
-				C8A4BCB72E8B0B0E0016FBBC /* Exerciese Records  API */,
-				C8A4BCCA2E8B2C0A0016FBBC /* Exerciese Records Presentation */,
-				C8A4BCB62E8B0AC60016FBBC /* Shared API infra */,
-				C8A4BCB52E8B0A750016FBBC /* Shared API */,
-			);
-			path = Infrastructure;
 			sourceTree = "<group>";
 		};
 		C8A4BCA72E8AE3280016FBBC /* JSON */ = {
