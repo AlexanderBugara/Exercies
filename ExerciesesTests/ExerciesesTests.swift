@@ -8,29 +8,40 @@
 import XCTest
 @testable import Exercieses
 
-final class ExerciesesTests: XCTestCase {
-
-    override func setUpWithError() throws {
-        // Put setup code here. This method is called before the invocation of each test method in the class.
+final class NetworkTests: XCTestCase {
+    func test_load_records_ReturnRemoteRecordsErray() throws {
+        let client = HTTPClientMock(bundle: Bundle.init(for: BundleHelper.self))
+        let result: Result<[RemoteExRecord], NetworkError> = client.load(.records)
+        let records = try result.get()
+        XCTAssertEqual(records, RemoteExRecord.makeMock())
     }
+    
+}
 
-    override func tearDownWithError() throws {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
+private extension RemoteExRecord {
+    static func makeMock() -> [RemoteExRecord] {
+        [
+            RemoteExRecord(
+                id: "rec1",
+                exerciseId: "ex1",
+                timestamp: "2025-07-22T14:10:00Z",
+                videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+                uploadMethod: "WIFI",
+                status: "SCORED"),
+            RemoteExRecord(
+                id: "rec2",
+                exerciseId: "ex2",
+                timestamp: "2025-07-20T09:30:00Z",
+                videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+                uploadMethod: "CELLULAR",
+                status: "PENDING"),
+            RemoteExRecord(
+                id: "rec3",
+                exerciseId: "ex1",
+                timestamp: "2025-07-18T12:00:00Z",
+                videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",
+                uploadMethod: "WIFI",
+                status: "REJECTED")
+        ]
     }
-
-    func testExample() throws {
-        // This is an example of a functional test case.
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
-        // Any test you write for XCTest can be annotated as throws and async.
-        // Mark your test throws to produce an unexpected failure when your test encounters an uncaught error.
-        // Mark your test async to allow awaiting for asynchronous code to complete. Check the results with assertions afterwards.
-    }
-
-    func testPerformanceExample() throws {
-        // This is an example of a performance test case.
-        self.measure {
-            // Put the code you want to measure the time of here.
-        }
-    }
-
 }
