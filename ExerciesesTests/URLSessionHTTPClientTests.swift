@@ -61,19 +61,3 @@ final class URLSessionHTTPClientTests: XCTestCase {
         return URL(string: "http://any-url.com")!
     }
 }
-
-
-private extension RemoteExercies {
-    static func makeMock() -> [RemoteExercies] {
-        [
-            RemoteExercies(
-                id: "ex1",
-                title: "Shooting Drill",
-                description: "Practice your shooting accuracy from different angles and distances using cones and targets."),
-            RemoteExercies(
-                id: "ex2",
-                title: "Cone Sprint Test",
-                description: "Sprint between cones in various formations to improve speed and agility. Watch your form!"),
-        ]
-    }
-}
