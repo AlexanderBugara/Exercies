@@ -39,6 +39,7 @@
 		C8A4BCDD2E8B35850016FBBC /* ResourceErrorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A4BCDB2E8B35740016FBBC /* ResourceErrorView.swift */; };
 		C8A4BCE02E8B361B0016FBBC /* ResourceLoadingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A4BCDE2E8B36020016FBBC /* ResourceLoadingViewModel.swift */; };
 		C8A4BCE62E8B36C30016FBBC /* Shared.strings in Resources */ = {isa = PBXBuildFile; fileRef = C8A4BCE82E8B36C30016FBBC /* Shared.strings */; };
+		C8A4BCEB2E8B37DF0016FBBC /* Records.strings in Resources */ = {isa = PBXBuildFile; fileRef = C8A4BCE92E8B37C50016FBBC /* Records.strings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -94,6 +95,7 @@
 		C8A4BCDB2E8B35740016FBBC /* ResourceErrorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResourceErrorView.swift; sourceTree = "<group>"; };
 		C8A4BCDE2E8B36020016FBBC /* ResourceLoadingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResourceLoadingViewModel.swift; sourceTree = "<group>"; };
 		C8A4BCE72E8B36C30016FBBC /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Shared.strings; sourceTree = "<group>"; };
+		C8A4BCE92E8B37C50016FBBC /* Records.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; path = Records.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -297,6 +299,7 @@
 			children = (
 				C8A4BCCB2E8B2C7C0016FBBC /* ExercieseRecordsPresenter.swift */,
 				C8A4BCCE2E8B311F0016FBBC /* ExercieseRecordDetailsPresenter.swift */,
+				C8A4BCE92E8B37C50016FBBC /* Records.strings */,
 			);
 			path = "Exerciese Records Presentation";
 			sourceTree = "<group>";
@@ -421,6 +424,7 @@
 				C8A4BC6D2E8ABA360016FBBC /* Preview Assets.xcassets in Resources */,
 				C8A4BCE62E8B36C30016FBBC /* Shared.strings in Resources */,
 				C8A4BC972E8ABAD00016FBBC /* exerciese_records.json in Resources */,
+				C8A4BCEB2E8B37DF0016FBBC /* Records.strings in Resources */,
 				C8A4BC6A2E8ABA360016FBBC /* Assets.xcassets in Resources */,
 				C8A4BC982E8ABAD00016FBBC /* exercieses.json in Resources */,
 			);
