@@ -1,5 +1,5 @@
 //
-//  RemoteExRecord.swift
+//  ExercieseRecord.swift
 //  Exercieses
 //
 //  Created by Oleksandr Buhara on 9/29/25.
@@ -7,10 +7,10 @@
 
 import Foundation
 
-struct RemoteExRecord: Decodable, Equatable {
+public struct ExercieseRecord: Equatable {
     let id: String
     let exerciseId: String
-    let timestamp: String
+    let timestamp: Date
     let videoUrl: String
     let uploadMethod: String
     let status: String
