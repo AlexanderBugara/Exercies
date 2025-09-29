@@ -33,6 +33,12 @@
 		C8A4BCC92E8B1FDA0016FBBC /* ExercieseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A4BCC82E8B1FDA0016FBBC /* ExercieseTests.swift */; };
 		C8A4BCCD2E8B2D7C0016FBBC /* ExercieseRecordsPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A4BCCB2E8B2C7C0016FBBC /* ExercieseRecordsPresenter.swift */; };
 		C8A4BCD02E8B313F0016FBBC /* ExercieseRecordDetailsPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A4BCCE2E8B311F0016FBBC /* ExercieseRecordDetailsPresenter.swift */; };
+		C8A4BCD82E8B347F0016FBBC /* ResourceLoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A4BCD62E8B346F0016FBBC /* ResourceLoadingView.swift */; };
+		C8A4BCD92E8B35430016FBBC /* ResourceErrorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A4BCD42E8B344B0016FBBC /* ResourceErrorViewModel.swift */; };
+		C8A4BCDA2E8B35580016FBBC /* LoadResouircePresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A4BCD22E8B34250016FBBC /* LoadResouircePresenter.swift */; };
+		C8A4BCDD2E8B35850016FBBC /* ResourceErrorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A4BCDB2E8B35740016FBBC /* ResourceErrorView.swift */; };
+		C8A4BCE02E8B361B0016FBBC /* ResourceLoadingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A4BCDE2E8B36020016FBBC /* ResourceLoadingViewModel.swift */; };
+		C8A4BCE62E8B36C30016FBBC /* Shared.strings in Resources */ = {isa = PBXBuildFile; fileRef = C8A4BCE82E8B36C30016FBBC /* Shared.strings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -82,6 +88,12 @@
 		C8A4BCC82E8B1FDA0016FBBC /* ExercieseTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ExercieseTests.swift; sourceTree = "<group>"; };
 		C8A4BCCB2E8B2C7C0016FBBC /* ExercieseRecordsPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExercieseRecordsPresenter.swift; sourceTree = "<group>"; };
 		C8A4BCCE2E8B311F0016FBBC /* ExercieseRecordDetailsPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExercieseRecordDetailsPresenter.swift; sourceTree = "<group>"; };
+		C8A4BCD22E8B34250016FBBC /* LoadResouircePresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadResouircePresenter.swift; sourceTree = "<group>"; };
+		C8A4BCD42E8B344B0016FBBC /* ResourceErrorViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResourceErrorViewModel.swift; sourceTree = "<group>"; };
+		C8A4BCD62E8B346F0016FBBC /* ResourceLoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResourceLoadingView.swift; sourceTree = "<group>"; };
+		C8A4BCDB2E8B35740016FBBC /* ResourceErrorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResourceErrorView.swift; sourceTree = "<group>"; };
+		C8A4BCDE2E8B36020016FBBC /* ResourceLoadingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResourceLoadingViewModel.swift; sourceTree = "<group>"; };
+		C8A4BCE72E8B36C30016FBBC /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Shared.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -185,6 +197,7 @@
 		C8A4BC9D2E8ABAE30016FBBC /* Infrastructure */ = {
 			isa = PBXGroup;
 			children = (
+				C8A4BCD12E8B33EF0016FBBC /* Shared Presentation */,
 				C8A4BCC32E8B1D070016FBBC /* Exercies API */,
 				C8A4BCC22E8B1CB50016FBBC /* Exercies Feature */,
 				C8A4BCBA2E8B0C5A0016FBBC /* Exerciese Records Feature */,
@@ -286,6 +299,19 @@
 				C8A4BCCE2E8B311F0016FBBC /* ExercieseRecordDetailsPresenter.swift */,
 			);
 			path = "Exerciese Records Presentation";
+			sourceTree = "<group>";
+		};
+		C8A4BCD12E8B33EF0016FBBC /* Shared Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				C8A4BCD22E8B34250016FBBC /* LoadResouircePresenter.swift */,
+				C8A4BCD42E8B344B0016FBBC /* ResourceErrorViewModel.swift */,
+				C8A4BCD62E8B346F0016FBBC /* ResourceLoadingView.swift */,
+				C8A4BCDB2E8B35740016FBBC /* ResourceErrorView.swift */,
+				C8A4BCDE2E8B36020016FBBC /* ResourceLoadingViewModel.swift */,
+				C8A4BCE82E8B36C30016FBBC /* Shared.strings */,
+			);
+			path = "Shared Presentation";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -393,6 +419,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C8A4BC6D2E8ABA360016FBBC /* Preview Assets.xcassets in Resources */,
+				C8A4BCE62E8B36C30016FBBC /* Shared.strings in Resources */,
 				C8A4BC972E8ABAD00016FBBC /* exerciese_records.json in Resources */,
 				C8A4BC6A2E8ABA360016FBBC /* Assets.xcassets in Resources */,
 				C8A4BC982E8ABAD00016FBBC /* exercieses.json in Resources */,
@@ -422,19 +449,24 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C8A4BCDA2E8B35580016FBBC /* LoadResouircePresenter.swift in Sources */,
 				C8A4BCA62E8AC7570016FBBC /* ExercieseRecord.swift in Sources */,
 				C8A4BCCD2E8B2D7C0016FBBC /* ExercieseRecordsPresenter.swift in Sources */,
+				C8A4BCE02E8B361B0016FBBC /* ResourceLoadingViewModel.swift in Sources */,
 				C8A4BCD02E8B313F0016FBBC /* ExercieseRecordDetailsPresenter.swift in Sources */,
 				C8A4BC6F2E8ABA360016FBBC /* Persistence.swift in Sources */,
 				C8A4BC682E8ABA350016FBBC /* ContentView.swift in Sources */,
 				C8A4BC9C2E8ABADD0016FBBC /* URLSessionHTTPClient.swift in Sources */,
 				C8A4BC662E8ABA350016FBBC /* ExerciesesApp.swift in Sources */,
+				C8A4BCDD2E8B35850016FBBC /* ResourceErrorView.swift in Sources */,
 				C8A4BCA12E8ABB410016FBBC /* NetworkClient.swift in Sources */,
 				C8A4BCC62E8B1DD60016FBBC /* ExerciesMapper.swift in Sources */,
 				C8A4BC722E8ABA360016FBBC /* Exercieses.xcdatamodeld in Sources */,
 				C8A4BCA42E8AC73E0016FBBC /* Exercies.swift in Sources */,
 				C8A4BCBB2E8B0CFB0016FBBC /* ExercieseRecordsMapper.swift in Sources */,
 				C8A4BCC12E8B1BC40016FBBC /* URLProtocolStub.swift in Sources */,
+				C8A4BCD92E8B35430016FBBC /* ResourceErrorViewModel.swift in Sources */,
+				C8A4BCD82E8B347F0016FBBC /* ResourceLoadingView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -473,6 +505,17 @@
 			targetProxy = C8A4BC822E8ABA360016FBBC /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		C8A4BCE82E8B36C30016FBBC /* Shared.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				C8A4BCE72E8B36C30016FBBC /* en */,
+			);
+			name = Shared.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		C8A4BC892E8ABA360016FBBC /* Debug */ = {
