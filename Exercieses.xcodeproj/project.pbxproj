@@ -40,6 +40,13 @@
 		C8A4BCE02E8B361B0016FBBC /* ResourceLoadingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A4BCDE2E8B36020016FBBC /* ResourceLoadingViewModel.swift */; };
 		C8A4BCE62E8B36C30016FBBC /* Shared.strings in Resources */ = {isa = PBXBuildFile; fileRef = C8A4BCE82E8B36C30016FBBC /* Shared.strings */; };
 		C8A4BCEB2E8B37DF0016FBBC /* Records.strings in Resources */ = {isa = PBXBuildFile; fileRef = C8A4BCE92E8B37C50016FBBC /* Records.strings */; };
+		C8A4BCEE2E8B38F00016FBBC /* FeedUIComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A4BCED2E8B38F00016FBBC /* FeedUIComposer.swift */; };
+		C8A4BCF02E8B3C9C0016FBBC /* FeedViewAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A4BCEF2E8B3C9C0016FBBC /* FeedViewAdapter.swift */; };
+		C8A4BCF22E8B3FA50016FBBC /* LoadResourcePresentationAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A4BCF12E8B3FA50016FBBC /* LoadResourcePresentationAdapter.swift */; };
+		C8A4BCF42E8B43780016FBBC /* WeakRefVirtualProxy.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A4BCF32E8B43780016FBBC /* WeakRefVirtualProxy.swift */; };
+		C8A4BCF62E8B472E0016FBBC /* DetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A4BCF52E8B472E0016FBBC /* DetailView.swift */; };
+		C8A4BCF92E8C63B90016FBBC /* FeedPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A4BCF82E8C63B90016FBBC /* FeedPresenter.swift */; };
+		C8A4BCFB2E8C7E880016FBBC /* ContentViewModelPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A4BCFA2E8C7E880016FBBC /* ContentViewModelPresenter.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -96,6 +103,13 @@
 		C8A4BCDE2E8B36020016FBBC /* ResourceLoadingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResourceLoadingViewModel.swift; sourceTree = "<group>"; };
 		C8A4BCE72E8B36C30016FBBC /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Shared.strings; sourceTree = "<group>"; };
 		C8A4BCE92E8B37C50016FBBC /* Records.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; path = Records.strings; sourceTree = "<group>"; };
+		C8A4BCED2E8B38F00016FBBC /* FeedUIComposer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedUIComposer.swift; sourceTree = "<group>"; };
+		C8A4BCEF2E8B3C9C0016FBBC /* FeedViewAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedViewAdapter.swift; sourceTree = "<group>"; };
+		C8A4BCF12E8B3FA50016FBBC /* LoadResourcePresentationAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadResourcePresentationAdapter.swift; sourceTree = "<group>"; };
+		C8A4BCF32E8B43780016FBBC /* WeakRefVirtualProxy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeakRefVirtualProxy.swift; sourceTree = "<group>"; };
+		C8A4BCF52E8B472E0016FBBC /* DetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailView.swift; sourceTree = "<group>"; };
+		C8A4BCF82E8C63B90016FBBC /* FeedPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedPresenter.swift; sourceTree = "<group>"; };
+		C8A4BCFA2E8C7E880016FBBC /* ContentViewModelPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentViewModelPresenter.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -126,6 +140,7 @@
 		C8A4BC592E8ABA350016FBBC = {
 			isa = PBXGroup;
 			children = (
+				C8A4BCF72E8C63770016FBBC /* FeedPresentation */,
 				C8A4BCD12E8B33EF0016FBBC /* Shared Presentation */,
 				C8A4BCC32E8B1D070016FBBC /* Exercies API */,
 				C8A4BCC22E8B1CB50016FBBC /* Exercies Feature */,
@@ -155,12 +170,18 @@
 		C8A4BC642E8ABA350016FBBC /* Exercieses */ = {
 			isa = PBXGroup;
 			children = (
+				C8A4BCED2E8B38F00016FBBC /* FeedUIComposer.swift */,
+				C8A4BCEF2E8B3C9C0016FBBC /* FeedViewAdapter.swift */,
+				C8A4BCF12E8B3FA50016FBBC /* LoadResourcePresentationAdapter.swift */,
+				C8A4BCF32E8B43780016FBBC /* WeakRefVirtualProxy.swift */,
 				C8A4BC652E8ABA350016FBBC /* ExerciesesApp.swift */,
 				C8A4BC672E8ABA350016FBBC /* ContentView.swift */,
 				C8A4BC692E8ABA360016FBBC /* Assets.xcassets */,
 				C8A4BC6E2E8ABA360016FBBC /* Persistence.swift */,
 				C8A4BC702E8ABA360016FBBC /* Exercieses.xcdatamodeld */,
 				C8A4BC6B2E8ABA360016FBBC /* Preview Content */,
+				C8A4BCF52E8B472E0016FBBC /* DetailView.swift */,
+				C8A4BCFA2E8C7E880016FBBC /* ContentViewModelPresenter.swift */,
 			);
 			path = Exercieses;
 			sourceTree = "<group>";
@@ -309,6 +330,14 @@
 			path = "Shared Presentation";
 			sourceTree = "<group>";
 		};
+		C8A4BCF72E8C63770016FBBC /* FeedPresentation */ = {
+			isa = PBXGroup;
+			children = (
+				C8A4BCF82E8C63B90016FBBC /* FeedPresenter.swift */,
+			);
+			path = FeedPresentation;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -445,19 +474,26 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C8A4BCF42E8B43780016FBBC /* WeakRefVirtualProxy.swift in Sources */,
 				C8A4BCDA2E8B35580016FBBC /* LoadResouircePresenter.swift in Sources */,
 				C8A4BCA62E8AC7570016FBBC /* ExercieseRecord.swift in Sources */,
 				C8A4BCCD2E8B2D7C0016FBBC /* ExercieseRecordsPresenter.swift in Sources */,
 				C8A4BCE02E8B361B0016FBBC /* ResourceLoadingViewModel.swift in Sources */,
+				C8A4BCF02E8B3C9C0016FBBC /* FeedViewAdapter.swift in Sources */,
 				C8A4BCD02E8B313F0016FBBC /* ExercieseRecordDetailsPresenter.swift in Sources */,
 				C8A4BC6F2E8ABA360016FBBC /* Persistence.swift in Sources */,
 				C8A4BC682E8ABA350016FBBC /* ContentView.swift in Sources */,
 				C8A4BC9C2E8ABADD0016FBBC /* URLSessionHTTPClient.swift in Sources */,
+				C8A4BCFB2E8C7E880016FBBC /* ContentViewModelPresenter.swift in Sources */,
+				C8A4BCF92E8C63B90016FBBC /* FeedPresenter.swift in Sources */,
 				C8A4BC662E8ABA350016FBBC /* ExerciesesApp.swift in Sources */,
 				C8A4BCDD2E8B35850016FBBC /* ResourceErrorView.swift in Sources */,
+				C8A4BCF22E8B3FA50016FBBC /* LoadResourcePresentationAdapter.swift in Sources */,
 				C8A4BCA12E8ABB410016FBBC /* NetworkClient.swift in Sources */,
 				C8A4BCC62E8B1DD60016FBBC /* ExerciesMapper.swift in Sources */,
 				C8A4BC722E8ABA360016FBBC /* Exercieses.xcdatamodeld in Sources */,
+				C8A4BCEE2E8B38F00016FBBC /* FeedUIComposer.swift in Sources */,
+				C8A4BCF62E8B472E0016FBBC /* DetailView.swift in Sources */,
 				C8A4BCA42E8AC73E0016FBBC /* Exercies.swift in Sources */,
 				C8A4BCBB2E8B0CFB0016FBBC /* ExercieseRecordsMapper.swift in Sources */,
 				C8A4BCC12E8B1BC40016FBBC /* URLProtocolStub.swift in Sources */,

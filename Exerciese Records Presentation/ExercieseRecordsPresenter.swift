@@ -10,12 +10,14 @@ public struct ExercieseRecordsViewModel {
     public let records: [ExercieseRecordViewModel]
 }
 
-public struct ExercieseRecordViewModel: Hashable {
+public struct ExercieseRecordViewModel: Hashable, Identifiable {
+    public var id: String
     public let exerciesTitle: String
     public let timestamp: String
     public let status: String
     
-    public init(exerciesTitle: String, timestamp: String, status: String) {
+    public init(id: String, exerciesTitle: String, timestamp: String, status: String) {
+        self.id = id
         self.exerciesTitle = exerciesTitle
         self.timestamp = timestamp
         self.status = status
@@ -43,6 +45,7 @@ public final class ExercieseRecordsPresenter {
         
         return ExercieseRecordsViewModel(records: records.map { record in
             ExercieseRecordViewModel(
+                id: record.id,
                 exerciesTitle: exercieses[record.exerciseId]?.title ?? "",
                 timestamp: formatter.localizedString(for: record.timestamp, relativeTo: currentDate),
                 status: record.status)

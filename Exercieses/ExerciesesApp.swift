@@ -13,8 +13,12 @@ struct ExerciesesApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            FeedUIComposer.feedComposedWith(loader: loader, selection: {_ in })
                 .environment(\.managedObjectContext, persistenceController.container.viewContext)
         }
+    }
+    
+    func loader() async -> Result<[(ExercieseRecord, Exercies)], Error> {
+        return .success([])
     }
 }
