@@ -32,9 +32,9 @@ public struct ContentView: View {
         } else {
             NavigationView {
                 List {
-                    ForEach(viewModel.items) { item in
+                    ForEach(viewModel.items) { controller in
                         NavigationLink(destination: DetailView()) {
-                            FeedCell()
+                            controller.cell()
                         }
                     }
                 }

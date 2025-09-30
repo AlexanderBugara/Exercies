@@ -4,7 +4,7 @@
 //
 //  Created by Oleksandr Buhara on 9/30/25.
 //
-import Foundation
+import SwiftUI
 
 struct FeedCellController: Identifiable {
     var id: String {
@@ -15,6 +15,14 @@ struct FeedCellController: Identifiable {
     public init(model: ExercieseRecordViewModel, selection: @escaping () -> Void) {
         self.model = model
         self.selection = selection
+    }
+    
+    @ViewBuilder
+    func cell() -> some View {
+        FeedCell(model: model)
+            .onTapGesture {
+            selection()
+        }
     }
 }
 

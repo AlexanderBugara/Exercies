@@ -32,7 +32,7 @@ final class ContentViewModel: ObservableObject {
     }
     
     func display(_ viewModel: ResourceErrorViewModel) {
-        error = viewModel
+        error = viewModel.message == nil ? nil : viewModel
     }
     
     func display(_ viewModel: ResourceLoadingViewModel) {

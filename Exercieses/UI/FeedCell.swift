@@ -8,22 +8,21 @@
 import SwiftUI
 
 struct FeedCell: View {
+    private let model: ExercieseRecordViewModel
+    init(model: ExercieseRecordViewModel) {
+        self.model = model
+    }
+    
     var body: some View {
         VStack(alignment: .leading) {
-            Text("Title")
+            Text(model.exerciesTitle)
                 .font(.headline)
-            Text("Subtitle")
+            Text(model.timestamp)
                 .font(.subheadline)
                 .foregroundColor(.gray)
-            Text("Subtitle")
+            Text(model.status)
                 .font(.subheadline)
                 .foregroundColor(.gray)
         }
-        Spacer()
-        Image(systemName: "chevron.right")
-            .foregroundColor(.gray)
-            .padding()
-            .background(Color(.systemGray6))
-            .cornerRadius(8)
     }
 }

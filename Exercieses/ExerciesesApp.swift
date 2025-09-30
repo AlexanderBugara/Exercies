@@ -19,6 +19,18 @@ struct ExerciesesApp: App {
     }
     
     func loader() async -> Result<[(ExercieseRecord, Exercies)], Error> {
-        return .success([])
+        return .success([
+            (ExercieseRecord(
+                id: "1",
+                exerciseId: "1",
+                timestamp: Date(), 
+                videoUrl: "video url",
+                uploadMethod: "upload",
+                status: "status"), 
+             Exercies(
+                id: "1",
+                title: "title",
+                description: "description"))]
+        )
     }
 }
