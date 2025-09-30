@@ -34,21 +34,8 @@ final class URLSessionHTTPClientTests: XCTestCase {
             XCTAssertEqual(response.statusCode, 200)
         default: XCTFail()
         }
-//        XCTAssertEqual(data, expectedData)
-//        XCTAssertEqual(response.statusCode, 200)
     }
-//        HTTPClientMock(bundle: Bundle.init(for: BundleHelper.self))
-//        let result: Result<[RemoteExRecord], NetworkError> = await client.load(.records)
-//        let records = try result.get()
-//        XCTAssertEqual(records, RemoteExRecord.makeMock())
-//    }
-//    
-//    func test_load_exercies_by_id_ReturnExercies() async throws {
-//        let client = HTTPClientMock(bundle: Bundle.init(for: BundleHelper.self))
-//        let result: Result<[RemoteExercies], NetworkError> = await client.load(.exersizeBy(""))
-//        let exersieses = try result.get()
-//        XCTAssertEqual(exersieses, RemoteExercies.makeMock())
-//    }
+
     
     private func makeSUT(file: StaticString = #filePath, line: UInt = #line) -> HTTPClient {
         let configuration = URLSessionConfiguration.ephemeral
