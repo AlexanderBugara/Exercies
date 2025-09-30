@@ -11,9 +11,9 @@ import XCTest
 final class URLSessionHTTPClientTests: XCTestCase {
     override func tearDown() {
         super.tearDown()
-        
         URLProtocolStub.removeAllStubs()
     }
+    
     func test_getFromURL_deliversDataAndResponse() async throws {
         let sut = makeSUT()
         let url = URL(string: "https://example.com")!

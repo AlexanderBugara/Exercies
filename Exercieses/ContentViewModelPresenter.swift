@@ -12,14 +12,20 @@ final class ContentViewModelPresenter: ResourceErrorView, ResourceLoadingView, R
     weak var delegate: ContentViewModel?
     
     func display(_ viewModel: [FeedCellController]) {
-        delegate?.display(viewModel)
+        Task { @MainActor in
+            delegate?.display(viewModel)
+        }
     }
     
     func display(_ viewModel: ResourceErrorViewModel) {
-        delegate?.display(viewModel)
+        Task { @MainActor in
+            delegate?.display(viewModel)
+        }
     }
     
     func display(_ viewModel: ResourceLoadingViewModel) {
-        delegate?.display(viewModel)
+        Task { @MainActor in
+            delegate?.display(viewModel)
+        }
     }
 }

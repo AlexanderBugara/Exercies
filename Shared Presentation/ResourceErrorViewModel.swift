@@ -7,7 +7,8 @@
 
 import Foundation
 
-public struct ResourceErrorViewModel {
+public struct ResourceErrorViewModel: Identifiable {
+    public let id = UUID()
     public let message: String?
     
     static var noError: ResourceErrorViewModel {
