@@ -14,15 +14,20 @@ struct FeedCell: View {
     }
     
     var body: some View {
-        VStack(alignment: .leading) {
-            Text(model.exerciesTitle)
-                .font(.headline)
-            Text(model.timestamp)
-                .font(.subheadline)
-                .foregroundColor(.gray)
-            Text(model.status)
-                .font(.subheadline)
-                .foregroundColor(.gray)
-        }
+        HStack {
+            VStack(alignment: .leading) {
+                Text(model.exerciesTitle)
+                    .font(.headline)
+                Text(model.timestamp)
+                    .font(.subheadline)
+                    .foregroundColor(.gray)
+                Text(model.status)
+                    .font(.subheadline)
+                    .foregroundColor(.gray)
+            }
+            Spacer()
+            Image(systemName: "chevron.right")
+            .foregroundColor(.gray)
+        }.contentShape(Rectangle())
     }
 }

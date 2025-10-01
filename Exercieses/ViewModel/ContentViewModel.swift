@@ -13,18 +13,24 @@ final class ContentViewModel: ObservableObject {
     @Published var isLoading: Bool = false
     
     private var onRefresh: (() -> Void)?
+    private var onPullToRefresh: (() -> Void)?
     
     init(
         feedPresenter: ContentViewModelPresenter,
         items: [FeedCellController],
         onRefresh: @escaping () -> Void) {
-        self.items = items
-        self.onRefresh = onRefresh
-        feedPresenter.delegate = self
-    }
+            self.items = items
+            self.onRefresh = onRefresh
+            self.onPullToRefresh = onRefresh
+            feedPresenter.delegate = self
+        }
     
     func onAppear() {
         onRefresh?()
+    }
+    
+    func pullToRefresh() {
+        onPullToRefresh?()
     }
     
     func display(_ viewModel: [FeedCellController]) {

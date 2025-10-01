@@ -33,22 +33,27 @@ public struct ContentView: View {
         if viewModel.isLoading {
             LoadingView()
         } else {
-            List {
-                ForEach(viewModel.items) { controller in
-                    controller.cell()
+            Group {
+                List {
+                    ForEach(viewModel.items) { controller in
+                        controller.cell()
+                    }
                 }
-            }
-            Text("Select an item")
-            .alert(item: $viewModel.error) { error in
-                Alert(
-                    title: Text("Error"),
-                    message: Text(error.message ?? ""),
-                    dismissButton: .default(Text("OK"))
-                )
-            }
-            .navigationTitle(title)
-            .onAppear {
-                viewModel.onAppear()
+                Text("Select an item")
+                    .alert(item: $viewModel.error) { error in
+                        Alert(
+                            title: Text("Error"),
+                            message: Text(error.message ?? ""),
+                            dismissButton: .default(Text("OK"))
+                        )
+                    }
+                    .navigationBarTitleDisplayMode(.inline)
+                    .navigationTitle(title)
+                    .onAppear {
+                        viewModel.onAppear()
+                    }
+            }.refreshable {
+                viewModel.pullToRefresh()
             }
         }
     }

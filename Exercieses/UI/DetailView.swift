@@ -19,11 +19,14 @@ public struct DetailView: View {
     let model: DetailModel
     
     public var body: some View {
-        Text(model.title)
-        Text(model.description)
-        Text(model.uploadMethod)
-        Text(model.status)
-        Text(model.videoURL.absoluteString)
+        Group {
+            Text(model.description)
+            Text(model.uploadMethod)
+            Text(model.status)
+            Text(model.videoURL.absoluteString)
+        }
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationTitle(model.title)
     }
 }
 
