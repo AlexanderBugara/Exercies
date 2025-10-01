@@ -64,16 +64,10 @@
 			remoteGlobalIDString = C8A4BC612E8ABA350016FBBC;
 			remoteInfo = Exercieses;
 		};
-		C8A4BC822E8ABA360016FBBC /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = C8A4BC5A2E8ABA350016FBBC /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = C8A4BC612E8ABA350016FBBC;
-			remoteInfo = Exercieses;
-		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		C81FDF942E8D211E0014BA8E /* Exercieses.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = Exercieses.xctestplan; sourceTree = "<group>"; };
 		C8A4BC622E8ABA350016FBBC /* Exercieses.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Exercieses.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C8A4BC652E8ABA350016FBBC /* ExerciesesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciesesApp.swift; sourceTree = "<group>"; };
 		C8A4BC672E8ABA350016FBBC /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -83,7 +77,6 @@
 		C8A4BC712E8ABA360016FBBC /* Exercieses.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Exercieses.xcdatamodel; sourceTree = "<group>"; };
 		C8A4BC772E8ABA360016FBBC /* ExerciesesTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ExerciesesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C8A4BC7B2E8ABA360016FBBC /* URLSessionHTTPClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLSessionHTTPClientTests.swift; sourceTree = "<group>"; };
-		C8A4BC812E8ABA360016FBBC /* ExerciesesUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ExerciesesUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C8A4BC952E8ABAD00016FBBC /* exerciese_records.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = exerciese_records.json; sourceTree = "<group>"; };
 		C8A4BC962E8ABAD00016FBBC /* exercieses.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = exercieses.json; sourceTree = "<group>"; };
 		C8A4BC9A2E8ABADD0016FBBC /* URLSessionHTTPClient.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = URLSessionHTTPClient.swift; sourceTree = "<group>"; };
@@ -141,19 +134,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		C8A4BC7E2E8ABA360016FBBC /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		C8A4BC592E8ABA350016FBBC = {
 			isa = PBXGroup;
 			children = (
+				C81FDF942E8D211E0014BA8E /* Exercieses.xctestplan */,
 				C8A4BD052E8C8FF20016FBBC /* FeedFeature */,
 				C8A4BCF72E8C63770016FBBC /* FeedPresentation */,
 				C8A4BCD12E8B33EF0016FBBC /* Shared Presentation */,
@@ -176,7 +163,6 @@
 			children = (
 				C8A4BC622E8ABA350016FBBC /* Exercieses.app */,
 				C8A4BC772E8ABA360016FBBC /* ExerciesesTests.xctest */,
-				C8A4BC812E8ABA360016FBBC /* ExerciesesUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -445,24 +431,6 @@
 			productReference = C8A4BC772E8ABA360016FBBC /* ExerciesesTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		C8A4BC802E8ABA360016FBBC /* ExerciesesUITests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = C8A4BC912E8ABA360016FBBC /* Build configuration list for PBXNativeTarget "ExerciesesUITests" */;
-			buildPhases = (
-				C8A4BC7D2E8ABA360016FBBC /* Sources */,
-				C8A4BC7E2E8ABA360016FBBC /* Frameworks */,
-				C8A4BC7F2E8ABA360016FBBC /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				C8A4BC832E8ABA360016FBBC /* PBXTargetDependency */,
-			);
-			name = ExerciesesUITests;
-			productName = ExerciesesUITests;
-			productReference = C8A4BC812E8ABA360016FBBC /* ExerciesesUITests.xctest */;
-			productType = "com.apple.product-type.bundle.ui-testing";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -477,10 +445,6 @@
 						CreatedOnToolsVersion = 15.2;
 					};
 					C8A4BC762E8ABA360016FBBC = {
-						CreatedOnToolsVersion = 15.2;
-						TestTargetID = C8A4BC612E8ABA350016FBBC;
-					};
-					C8A4BC802E8ABA360016FBBC = {
 						CreatedOnToolsVersion = 15.2;
 						TestTargetID = C8A4BC612E8ABA350016FBBC;
 					};
@@ -501,7 +465,6 @@
 			targets = (
 				C8A4BC612E8ABA350016FBBC /* Exercieses */,
 				C8A4BC762E8ABA360016FBBC /* ExerciesesTests */,
-				C8A4BC802E8ABA360016FBBC /* ExerciesesUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -526,13 +489,6 @@
 			files = (
 				C8A4BCAE2E8AE35F0016FBBC /* exerciese_records.json in Resources */,
 				C8A4BCAF2E8AE35F0016FBBC /* exercieses.json in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		C8A4BC7F2E8ABA360016FBBC /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -592,13 +548,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		C8A4BC7D2E8ABA360016FBBC /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -606,11 +555,6 @@
 			isa = PBXTargetDependency;
 			target = C8A4BC612E8ABA350016FBBC /* Exercieses */;
 			targetProxy = C8A4BC782E8ABA360016FBBC /* PBXContainerItemProxy */;
-		};
-		C8A4BC832E8ABA360016FBBC /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = C8A4BC612E8ABA350016FBBC /* Exercieses */;
-			targetProxy = C8A4BC822E8ABA360016FBBC /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -843,42 +787,6 @@
 			};
 			name = Release;
 		};
-		C8A4BC922E8ABA360016FBBC /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 9D83MC32AG;
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = me.bugara.project.ExerciesesUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = Exercieses;
-			};
-			name = Debug;
-		};
-		C8A4BC932E8ABA360016FBBC /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 9D83MC32AG;
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = me.bugara.project.ExerciesesUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = Exercieses;
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -905,15 +813,6 @@
 			buildConfigurations = (
 				C8A4BC8F2E8ABA360016FBBC /* Debug */,
 				C8A4BC902E8ABA360016FBBC /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		C8A4BC912E8ABA360016FBBC /* Build configuration list for PBXNativeTarget "ExerciesesUITests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				C8A4BC922E8ABA360016FBBC /* Debug */,
-				C8A4BC932E8ABA360016FBBC /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

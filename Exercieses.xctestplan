@@ -1,0 +1,24 @@
+{
+  "configurations" : [
+    {
+      "id" : "9005E317-354F-4EEC-8E78-EE3FE3CA6F57",
+      "name" : "Configuration 1",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:Exercieses.xcodeproj",
+        "identifier" : "C8A4BC762E8ABA360016FBBC",
+        "name" : "ExerciesesTests"
+      }
+    }
+  ],
+  "version" : 1
+}

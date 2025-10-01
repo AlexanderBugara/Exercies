@@ -8,8 +8,7 @@
 import Foundation
 
 func makeItemsJSON(_ items: [[String: Any]]) -> Data {
-    let json = ["items": items]
-    return try! JSONSerialization.data(withJSONObject: json)
+    return try! JSONSerialization.data(withJSONObject: items)
 }
 
 func makeItemJSON(_ item: [String: Any]) -> Data {

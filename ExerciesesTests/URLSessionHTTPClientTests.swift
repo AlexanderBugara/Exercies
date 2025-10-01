@@ -25,7 +25,7 @@ final class URLSessionHTTPClientTests: XCTestCase {
             headerFields: nil
         )!
 
-        URLProtocolStub.stub(for: URL(string: "https://example.com")!, data: expectedData, response: expectedResponse, error: nil)
+        URLProtocolStub.stub(for: URL(string: "https://example.com")!, data: expectedData, response: expectedResponse, error: nil, delay: 0)
 
         let result = await sut.get(url)
         switch result {
