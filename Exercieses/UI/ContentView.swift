@@ -11,11 +11,14 @@ public struct ContentView: View {
     @StateObject private var viewModel: ContentViewModel
     private let onRefresh: () -> Void
     private let title: String
+    @Binding var navigationPath: NavigationPath
     
     init(
+        navigationPath: Binding<NavigationPath>,
         feedPresenter: ContentViewModelPresenter,
         onRefresh: @escaping () -> Void,
         title: String) {
+            self._navigationPath = navigationPath
             self.onRefresh = onRefresh
             self.title = title
             self._viewModel = StateObject(
@@ -30,16 +33,12 @@ public struct ContentView: View {
         if viewModel.isLoading {
             LoadingView()
         } else {
-            NavigationView {
-                List {
-                    ForEach(viewModel.items) { controller in
-                        NavigationLink(destination: DetailView()) {
-                            controller.cell()
-                        }
-                    }
+            List {
+                ForEach(viewModel.items) { controller in
+                    controller.cell()
                 }
-                Text("Select an item")
             }
+            Text("Select an item")
             .alert(item: $viewModel.error) { error in
                 Alert(
                     title: Text("Error"),

@@ -38,7 +38,9 @@ class URLProtocolStub: URLProtocol {
                 client.urlProtocolDidFinishLoading(urlProtocol)
             }
         }
-        queue.sync { stubs[url] = stub }
+        queue.sync {
+            stubs[url] = stub
+        }
     }
     
     static func removeAllStubs() {
@@ -57,7 +59,9 @@ class URLProtocolStub: URLProtocol {
             return
         }
 
-        let stub = URLProtocolStub.queue.sync { URLProtocolStub.stubs[url] }
+        let stub = URLProtocolStub.queue.sync {
+            URLProtocolStub.stubs[url]
+        }
 
         if let stub = stub {
             stub.handler(self)

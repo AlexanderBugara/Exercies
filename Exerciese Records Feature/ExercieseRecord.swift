@@ -7,7 +7,7 @@
 
 import Foundation
 
-public struct ExercieseRecord: Equatable {
+public struct ExercieseRecord: Equatable, Hashable {
     let id: String
     let exerciseId: String
     let timestamp: Date

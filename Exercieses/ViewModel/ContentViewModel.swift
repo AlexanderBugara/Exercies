@@ -12,7 +12,7 @@ final class ContentViewModel: ObservableObject {
     @Published var error: ResourceErrorViewModel?
     @Published var isLoading: Bool = false
     
-    private let onRefresh: () -> Void
+    private var onRefresh: (() -> Void)?
     
     init(
         feedPresenter: ContentViewModelPresenter,
@@ -24,10 +24,11 @@ final class ContentViewModel: ObservableObject {
     }
     
     func onAppear() {
-        onRefresh()
+        onRefresh?()
     }
     
     func display(_ viewModel: [FeedCellController]) {
+        onRefresh = nil
         items = viewModel
     }
     

@@ -45,7 +45,7 @@ public final class LoadResourcePresenter<Resource, View: ResourceView> {
         errorView.display(.noError)
         loadingView.display(ResourceLoadingViewModel(isLoading: true))
     }
-    
+                
     public func didFinishLoading(with resource: Resource) {
         do {
             resourceView.display(try mapper(resource))

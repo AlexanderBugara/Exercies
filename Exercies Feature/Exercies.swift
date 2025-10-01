@@ -7,7 +7,7 @@
 
 import Foundation
 
-public struct Exercies: Equatable {
+public struct Exercies: Equatable, Hashable {
     let id: String
     let title: String
     let description: String

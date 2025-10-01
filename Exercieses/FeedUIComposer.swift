@@ -9,8 +9,11 @@ import SwiftUI
 
 public final class FeedUIComposer {
     private init() {}
-    private typealias FeedPresentationAdapter = LoadResourcePresentationAdapter<[(ExercieseRecord, Exercies)], FeedViewAdapter>
-    public static func feedComposedWith(loader: @escaping () async -> Result<[(ExercieseRecord, Exercies)], Error>, selection: @escaping (ExercieseRecordViewModel) -> Void) -> ContentView {
+    private typealias FeedPresentationAdapter = LoadResourcePresentationAdapter<[(ExercieseRecord, Exercies?)], FeedViewAdapter>
+    public static func feedComposedWith(
+        navigationPath: Binding<NavigationPath>,
+        loader: @escaping () async -> Result<[(ExercieseRecord, Exercies?)], Error>,
+        selection: @escaping (ExercieseRecord, Exercies?) -> Void) -> ContentView {
         setupNetworkStub()
         let adaper = FeedPresentationAdapter(load: loader)
         let feedPresenter = ContentViewModelPresenter()
@@ -21,6 +24,7 @@ public final class FeedUIComposer {
             loadingView: WeakRefVirtualProxy(feedPresenter),
             errorView: WeakRefVirtualProxy(feedPresenter))
         return ContentView(
+            navigationPath: navigationPath,
             feedPresenter: feedPresenter,
             onRefresh: adaper.loadResource,
             title: ExercieseRecordsPresenter.title)
@@ -28,11 +32,11 @@ public final class FeedUIComposer {
     
     private static func setupNetworkStub() {
         URLProtocolStub.removeAllStubs()
-        let url = URL(string: "https://exerceises.com")!
+        let url = URL(string: "https://google.com")!
        
-        if let url = Bundle.main.url(forResource: "exerciese_records", withExtension: "json") {
+        if let path = Bundle.main.url(forResource: "exerciese_records", withExtension: "json") {
             do {
-                let data = try Data(contentsOf: url)
+                let data = try Data(contentsOf: path)
                 URLProtocolStub.stub(
                     for: url,
                     data: data,
