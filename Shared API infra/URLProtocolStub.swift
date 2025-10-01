@@ -10,6 +10,7 @@ import Foundation
 class URLProtocolStub: URLProtocol {
     private struct Stub {
         let handler: (URLProtocolStub) -> Void
+        let delay: TimeInterval
     }
     
     private static var stubs: [URL: Stub] = [:]
@@ -21,23 +22,27 @@ class URLProtocolStub: URLProtocol {
         for url: URL,
         data: Data? = nil,
         response: URLResponse? = nil,
-        error: Error? = nil
+        error: Error? = nil,
+        delay: TimeInterval
     ) {
-        let stub = Stub { urlProtocol in
-            guard let client = urlProtocol.client else { return }
-            
-            if let response {
-                client.urlProtocol(urlProtocol, didReceive: response, cacheStoragePolicy: .notAllowed)
-            }
-            if let data {
-                client.urlProtocol(urlProtocol, didLoad: data)
-            }
-            if let error {
-                client.urlProtocol(urlProtocol, didFailWithError: error)
-            } else {
-                client.urlProtocolDidFinishLoading(urlProtocol)
-            }
-        }
+        let stub = Stub(
+            handler: { urlProtocol in
+                guard let client = urlProtocol.client else { return }
+                
+                if let response {
+                    client.urlProtocol(urlProtocol, didReceive: response, cacheStoragePolicy: .notAllowed)
+                }
+                if let data {
+                    client.urlProtocol(urlProtocol, didLoad: data)
+                }
+                if let error {
+                    client.urlProtocol(urlProtocol, didFailWithError: error)
+                } else {
+                    client.urlProtocolDidFinishLoading(urlProtocol)
+                }
+            },
+            delay: delay
+        )
         queue.sync {
             stubs[url] = stub
         }
@@ -64,7 +69,9 @@ class URLProtocolStub: URLProtocol {
         }
 
         if let stub = stub {
-            stub.handler(self)
+            DispatchQueue.global().asyncAfter(deadline: .now() + stub.delay) {
+                stub.handler(self)
+            }
         } else {
             let error = NSError(
                 domain: "URLProtocolStubError",
@@ -77,3 +84,4 @@ class URLProtocolStub: URLProtocol {
     
     override func stopLoading() {}
 }
+

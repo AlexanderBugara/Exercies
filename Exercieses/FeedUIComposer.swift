@@ -46,7 +46,8 @@ public final class FeedUIComposer {
                         httpVersion: nil,
                         headerFields: nil
                     )!,
-                    error: nil)
+                    error: nil,
+                    delay: 1)
             } catch {
                 print("Error reading JSON file:", error)
             }
