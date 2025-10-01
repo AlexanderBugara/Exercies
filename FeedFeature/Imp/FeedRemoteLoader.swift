@@ -22,9 +22,10 @@ actor ExercisesCache {
 struct FeedRemoteLoader: FeedLoader {
     private let client: HTTPClient
     private let cache = ExercisesCache()
-    
-    init(client: HTTPClient) {
+    private let baseURL: () -> URL
+    init(client: HTTPClient, baseURL: @escaping () -> URL) {
         self.client = client
+        self.baseURL = baseURL
     }
     
     func loadFeed(from url: URL) async throws -> [(ExercieseRecord, Exercies?)] {
@@ -45,8 +46,7 @@ struct FeedRemoteLoader: FeedLoader {
                     if let cached = await cache.get(for: record.id) {
                         return (record, cached)
                     }
-                    
-                    let url = URL(string: "http://api.example.com/exercises/\(record.exerciseId)")!
+                    let url = ExerciseEndpoint.exerciese(record.exerciseId).url(baseURL: baseURL())
                     let result = await client.get(url)
                     
                     switch result {

@@ -8,6 +8,7 @@
 import SwiftUI
 
 final class AppModel: ObservableObject {
+    let baseURL = URL(string: "https://google.com")!
     lazy var client: URLSessionHTTPClient = {
         let config = URLSessionConfiguration.ephemeral
         config.protocolClasses = [URLProtocolStub.self]
@@ -26,6 +27,7 @@ struct ExerciesesApp: App {
         WindowGroup {
             NavigationStack(path: $navigationPath) {
                 FeedUIComposer.feedComposedWith(
+                    baseURL: viewModel.baseURL,
                     navigationPath: $navigationPath,
                     loader: loader,
                     selection: { record, exercie  in
@@ -51,9 +53,12 @@ struct ExerciesesApp: App {
     }
     
     func loader() async -> Result<[(ExercieseRecord, Exercies?)], Error> {
-        let loader = FeedRemoteLoader(client: viewModel.client)
+        let loader = FeedRemoteLoader(
+            client: viewModel.client,
+            baseURL: { viewModel.baseURL })
         do {
-            let result = try await loader.loadFeed(from: URL(string: "https://google.com")!)
+            let url = ExerciseRecordsEndpoint.list.url(baseURL: viewModel.baseURL)
+            let result = try await loader.loadFeed(from: url)
             return .success(result)
         } catch {
             return .failure(error)

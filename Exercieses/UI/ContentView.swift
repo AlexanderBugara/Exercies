@@ -23,9 +23,9 @@ public struct ContentView: View {
             self.title = title
             self._viewModel = StateObject(
                 wrappedValue: ContentViewModel(
-                feedPresenter: feedPresenter,
-                items: [],
-                onRefresh: onRefresh)
+                    feedPresenter: feedPresenter,
+                    items: [],
+                    onRefresh: onRefresh)
             )
         }
     
@@ -34,27 +34,63 @@ public struct ContentView: View {
             LoadingView()
         } else {
             Group {
-                List {
-                    ForEach(viewModel.items) { controller in
-                        controller.cell()
-                    }
+                if viewModel.items.isEmpty {
+                    EmptyExView()
+                } else {
+                    ContentList(items: viewModel.items)
                 }
-                Text("Select an item")
-                    .alert(item: $viewModel.error) { error in
-                        Alert(
-                            title: Text("Error"),
-                            message: Text(error.message ?? ""),
-                            dismissButton: .default(Text("OK"))
-                        )
-                    }
-                    .navigationBarTitleDisplayMode(.inline)
-                    .navigationTitle(title)
-                    .onAppear {
-                        viewModel.onAppear()
-                    }
+            }
+            .onAppear {
+                viewModel.onAppear()
             }.refreshable {
                 viewModel.pullToRefresh()
             }
+            .alert(item: $viewModel.error) { error in
+                Alert(
+                    title: Text("Error"),
+                    message: Text(error.message ?? ""),
+                    dismissButton: .default(Text("OK"))
+                )
+            }
+            .navigationBarTitleDisplayMode(.inline)
+            .navigationTitle(title)
+            
+            
+        }
+    }
+}
+
+struct ContentList: View {
+    let items: [FeedCellController]
+    var body: some View {
+        Group {
+            List {
+                ForEach(items) { controller in
+                    controller.cell()
+                }
+            }
+            Text("Select an item")
+        }
+    }
+}
+struct EmptyExView: View {
+    
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 12) {
+                Image(systemName: "tray")
+                    .font(.system(size: 48))
+                    .foregroundColor(.gray)
+                
+                Text("No items available")
+                    .font(.headline)
+                    .foregroundColor(.secondary)
+                
+                Text("Pull down to refresh")
+                    .font(.subheadline)
+                    .foregroundColor(.gray)
+            }
+            .frame(maxWidth: .infinity, minHeight: 300)
         }
     }
 }

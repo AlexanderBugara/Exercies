@@ -8,23 +8,10 @@
 import Foundation
 
 public final class ExerciesMapper {
-    private struct Root: Decodable {
-        private let items: [Item]
-        
-        private struct Item: Decodable {
-            let id: String
-            let title: String
-            let description: String
-        }
-        
-        var exercieses: [Exercies] {
-            return items.map {
-                Exercies(
-                    id: $0.id,
-                    title: $0.title,
-                    description: $0.description)
-            }
-        }
+    private struct Item: Decodable, Encodable {
+        let id: String
+        let title: String
+        let description: String
     }
     
     public enum Error: Swift.Error {
@@ -35,11 +22,31 @@ public final class ExerciesMapper {
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
         
-        guard isOK(response), let root = try? decoder.decode(Root.self, from: data) else {
+        guard isOK(response), let items = try? decoder.decode([Item].self, from: data) else {
             throw Error.invalidData
         }
         
-        return root.exercieses
+        return items.map {
+            Exercies(
+                id: $0.id,
+                title: $0.title,
+                description: $0.description)
+        }
+    }
+    
+    public static func data(_ exercieses: [Exercies], from response: HTTPURLResponse) throws -> Data {
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        
+        guard isOK(response), let data = try? encoder.encode(exercieses.map {
+            Item(id: $0.id,
+                 title: $0.title,
+                 description: $0.description)
+        }.self) else {
+            throw Error.invalidData
+        }
+        
+        return data
     }
     
     private static func isOK(_ response: HTTPURLResponse) -> Bool {

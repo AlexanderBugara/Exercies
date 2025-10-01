@@ -52,6 +52,8 @@
 		C8A4BD0A2E8C92890016FBBC /* FeedRemoteLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A4BD092E8C92890016FBBC /* FeedRemoteLoader.swift */; };
 		C8A4BD0D2E8CAA050016FBBC /* DetailsTransition.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A4BD0C2E8CAA050016FBBC /* DetailsTransition.swift */; };
 		C8A4BD0F2E8CAAEA0016FBBC /* DetailsUIComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A4BD0E2E8CAAEA0016FBBC /* DetailsUIComposer.swift */; };
+		C8A4BD122E8D19AA0016FBBC /* ExerciseRecordsEndpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A4BD112E8D19AA0016FBBC /* ExerciseRecordsEndpoint.swift */; };
+		C8A4BD142E8D1A3A0016FBBC /* ExerciseEndpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8A4BD132E8D1A3A0016FBBC /* ExerciseEndpoint.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -120,6 +122,8 @@
 		C8A4BD092E8C92890016FBBC /* FeedRemoteLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedRemoteLoader.swift; sourceTree = "<group>"; };
 		C8A4BD0C2E8CAA050016FBBC /* DetailsTransition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailsTransition.swift; sourceTree = "<group>"; };
 		C8A4BD0E2E8CAAEA0016FBBC /* DetailsUIComposer.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DetailsUIComposer.swift; sourceTree = "<group>"; };
+		C8A4BD112E8D19AA0016FBBC /* ExerciseRecordsEndpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseRecordsEndpoint.swift; sourceTree = "<group>"; };
+		C8A4BD132E8D1A3A0016FBBC /* ExerciseEndpoint.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ExerciseEndpoint.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -180,11 +184,10 @@
 		C8A4BC642E8ABA350016FBBC /* Exercieses */ = {
 			isa = PBXGroup;
 			children = (
+				C8A4BD102E8D139D0016FBBC /* Composers */,
 				C8A4BD0B2E8CA9E20016FBBC /* Navigation */,
 				C8A4BCFF2E8C838B0016FBBC /* UI */,
 				C8A4BCFC2E8C83610016FBBC /* ViewModel */,
-				C8A4BCED2E8B38F00016FBBC /* FeedUIComposer.swift */,
-				C8A4BD0E2E8CAAEA0016FBBC /* DetailsUIComposer.swift */,
 				C8A4BCEF2E8B3C9C0016FBBC /* FeedViewAdapter.swift */,
 				C8A4BCF12E8B3FA50016FBBC /* LoadResourcePresentationAdapter.swift */,
 				C8A4BCF32E8B43780016FBBC /* WeakRefVirtualProxy.swift */,
@@ -265,6 +268,7 @@
 		C8A4BCB72E8B0B0E0016FBBC /* Exerciese Records  API */ = {
 			isa = PBXGroup;
 			children = (
+				C8A4BD112E8D19AA0016FBBC /* ExerciseRecordsEndpoint.swift */,
 				C8A4BCB82E8B0B940016FBBC /* ExercieseRecordsMapper.swift */,
 			);
 			path = "Exerciese Records  API";
@@ -297,6 +301,7 @@
 		C8A4BCC32E8B1D070016FBBC /* Exercies API */ = {
 			isa = PBXGroup;
 			children = (
+				C8A4BD132E8D1A3A0016FBBC /* ExerciseEndpoint.swift */,
 				C8A4BCC42E8B1D210016FBBC /* ExerciesMapper.swift */,
 			);
 			path = "Exercies API";
@@ -391,6 +396,15 @@
 				C8A4BD0C2E8CAA050016FBBC /* DetailsTransition.swift */,
 			);
 			path = Navigation;
+			sourceTree = "<group>";
+		};
+		C8A4BD102E8D139D0016FBBC /* Composers */ = {
+			isa = PBXGroup;
+			children = (
+				C8A4BCED2E8B38F00016FBBC /* FeedUIComposer.swift */,
+				C8A4BD0E2E8CAAEA0016FBBC /* DetailsUIComposer.swift */,
+			);
+			path = Composers;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -538,6 +552,7 @@
 				C8A4BD0D2E8CAA050016FBBC /* DetailsTransition.swift in Sources */,
 				C8A4BCF02E8B3C9C0016FBBC /* FeedViewAdapter.swift in Sources */,
 				C8A4BCD02E8B313F0016FBBC /* ExercieseRecordDetailsPresenter.swift in Sources */,
+				C8A4BD122E8D19AA0016FBBC /* ExerciseRecordsEndpoint.swift in Sources */,
 				C8A4BD0F2E8CAAEA0016FBBC /* DetailsUIComposer.swift in Sources */,
 				C8A4BC6F2E8ABA360016FBBC /* Persistence.swift in Sources */,
 				C8A4BD012E8C83940016FBBC /* FeedCell.swift in Sources */,
@@ -561,6 +576,7 @@
 				C8A4BD072E8C900B0016FBBC /* FeedLoader.swift in Sources */,
 				C8A4BD0A2E8C92890016FBBC /* FeedRemoteLoader.swift in Sources */,
 				C8A4BCD82E8B347F0016FBBC /* ResourceLoadingView.swift in Sources */,
+				C8A4BD142E8D1A3A0016FBBC /* ExerciseEndpoint.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -40,6 +40,9 @@ final class ContentViewModel: ObservableObject {
     
     func display(_ viewModel: ResourceErrorViewModel) {
         error = viewModel.message == nil ? nil : viewModel
+        if viewModel.message != nil {
+            onRefresh = nil
+        }
     }
     
     func display(_ viewModel: ResourceLoadingViewModel) {
